@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "ignoreDeprecations": "6.0",
+    "strict": true,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "rootDir": "src",
+    "outDir": "js",
+    "types": []
+  },
+  "include": ["src/*.ts"]
+}

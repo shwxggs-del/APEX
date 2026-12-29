@@ -1,0 +1,65 @@
+/* Apex Rush – styles */
+:root{color-scheme:dark;--ac:#ffb020;--gl:rgba(10,12,28,.72);--fg:#f3f5ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#05060d;color:var(--fg);font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.h{position:fixed;pointer-events:none;text-shadow:0 2px 8px #000a}
+#tl{top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 12px)}
+#pos{font:italic 900 52px/1 system-ui}#pos small{font-size:20px;color:#fff;margin-left:2px}#pos{color:var(--ac)}
+#lap,#tm{font-size:15px;letter-spacing:.05em}
+#tr{top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 12px)}
+#mm{width:104px;height:104px;background:var(--gl);border-radius:14px;display:block}
+#tb{position:fixed;display:flex;gap:6px;top:calc(env(safe-area-inset-top,0px) + 122px);right:calc(env(safe-area-inset-right,0px) + 12px)}
+#tb button{width:38px;height:38px;border-radius:12px;border:0;background:var(--gl);font-size:17px;color:#fff}
+#sp{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:50%;transform:translateX(-50%);text-align:center}
+#kmh{font:italic 900 48px/1 system-ui}#sp span{margin-left:5px;font-size:12px;opacity:.8}
+#nb{width:160px;height:8px;border-radius:5px;background:#fff3;margin:5px auto 0;overflow:hidden}
+#nf{display:block;height:100%;width:50%;background:linear-gradient(90deg,#2ea8ff,#8fd0ff)}
+#cd{top:28%;left:0;right:0;text-align:center;font:italic 900 min(28vw,150px)/1 system-ui;animation:pop .5s}
+#msg{top:20%;left:0;right:0;text-align:center;font:italic 800 clamp(18px,5vw,30px) system-ui;color:var(--ac);animation:pop .4s}
+@keyframes pop{from{transform:scale(1.5);opacity:0}to{transform:none;opacity:1}}
+#nv{inset:0;background:radial-gradient(transparent 45%,rgba(60,150,255,.55));opacity:0;transition:opacity .25s}
+#ctl{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 calc(env(safe-area-inset-right,0px) + 14px) calc(env(safe-area-inset-bottom,0px) + 14px) calc(env(safe-area-inset-left,0px) + 14px)}
+#ctl>div{display:grid;grid-template-columns:repeat(2,72px);gap:10px}
+#ctl button{height:72px;border-radius:22px;border:2px solid #fff4;background:var(--gl);color:#fff;font:800 13px system-ui}
+#ctl button.on{background:var(--ac);color:#1a0b00}
+#ctl .g{border-color:#3df08a}#ctl .b{border-color:#ff5a5a}#ctl .n{border-color:#4aa8ff}#ctl .d{border-color:#ffb020}
+@media(pointer:coarse){#ctl.on{display:flex}#sp{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 8px)}}
+.ov,.ov *{touch-action:pan-y}
+.ov input{-webkit-user-select:text;user-select:text;touch-action:manipulation}
+@media(max-height:560px){.card{padding:12px}h1{font-size:34px}.sub{display:none}.lbl{margin:8px 0 4px}.big{margin-top:10px}}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#1b2250dd,#05060df0)}
+.card{width:min(560px,100%);max-height:100%;overflow:auto;background:var(--gl);border:1px solid #fff2;border-radius:22px;padding:20px;text-align:center;backdrop-filter:blur(10px)}
+h1{margin:0;font:italic 900 clamp(40px,12vw,68px)/1 system-ui}h1 span{color:var(--ac)}
+.sub{margin:6px 0 14px;opacity:.75;font-weight:600}
+.lbl{margin:14px 0 6px;font-size:13px;opacity:.7}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;min-height:44px;padding:10px 6px;border-radius:14px;border:2px solid #fff2;background:#fff1;color:#fff;font:inherit}
+.seg button.s{border-color:var(--ac);background:#ffb02026}
+.seg small{display:block;margin-top:3px;font-weight:600;opacity:.7;font-size:11px}
+.big{margin:16px 5px 0;padding:14px 26px;border:0;border-radius:14px;background:linear-gradient(135deg,#ffb020,#ff5e3a);color:#1a0b00;font:900 17px system-ui}
+.hint{margin:14px 0 0;font-size:12px;opacity:.6;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:8px}th{font-size:11px;opacity:.6;text-align:left;padding:4px}
+td{padding:8px 4px;border-bottom:1px solid #fff2;text-align:left}tr.me{background:#ffb02033}td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+#err{z-index:50}#err p{margin:14px 0 0;line-height:1.5}
+
+/* ---- menu sits to the side on wide screens so the car stays in view ---- */
+#menu{background:linear-gradient(100deg,#070a18e6 0%,#070a1899 38%,#070a1800 66%)}
+@media(min-width:901px) and (min-aspect-ratio:5/4){#menu{justify-content:flex-start;padding-left:clamp(20px,5vw,80px)}#menu .card{width:min(470px,100%)}}
+@media(max-width:900px),(max-aspect-ratio:5/4){#menu{background:linear-gradient(180deg,#070a1866,#070a18cc)}}
+#load{background:#05060d}
+/* HUD additions */
+#delta{font:italic 800 16px/1.6 system-ui;font-variant-numeric:tabular-nums}
+#tm{font-variant-numeric:tabular-nums}
+#gear{display:inline-block;min-width:34px;margin-right:12px;font:italic 900 30px/1 system-ui;color:var(--ac);font-style:italic}
+#rpmbg{width:200px;height:6px;margin:0 auto 4px;border-radius:4px;background:#fff2;overflow:hidden}
+#rpm{display:block;width:100%;height:100%;background:linear-gradient(90deg,#3df08a 0 62%,#ffb020 62% 84%,#ff3b3b 84%)}
+#tip{bottom:calc(env(safe-area-inset-bottom,0px) + 122px);left:0;right:0;text-align:center;font:italic 900 15px system-ui;letter-spacing:.2em;color:#8fd0ff}
+#tip.bad{color:#ff5a5a;font-size:26px}
+@media(pointer:coarse){#tip{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 104px)}}
+
+/* phones: keep the top row clear, and fit the menu on a short screen */
+@media(pointer:coarse){#rpmbg{display:none}#kmh{font-size:34px}#gear{font-size:22px;min-width:20px;margin-right:6px}#nb{width:110px}}
+@media(max-height:430px){#menu{padding:6px}#menu .card{padding:8px 14px}#menu h1{font-size:28px}#menu .lbl{margin:5px 0 3px;font-size:11px}#menu .seg button{min-height:30px;padding:4px}#menu .seg small{display:none}#menu #cols button{min-height:26px!important}#menu .big{margin-top:8px;padding:10px 22px}#menu .hint{display:none}}
